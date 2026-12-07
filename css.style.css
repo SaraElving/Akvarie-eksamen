@@ -1,0 +1,314 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #077fa3;
+}
+
+.fish-profile-image {
+  display: block;
+  width: 100%;
+  height: 100vh;
+  object-fit: contain;
+}
+
+/* Stil og placering for knapper */
+button {
+  cursor: pointer;
+  color: white;
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110px;
+  height: 110px;
+  font-size: 20px;
+  font-weight: bold;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background-color: rgba(24, 184, 214, 0.8);
+  background-image: radial-gradient(
+    circle at 30% 25%,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.35) 12%,
+    transparent 38%
+  );
+  box-shadow:
+    inset -8px -10px 18px rgba(0, 77, 120, 0.35),
+    inset 5px 5px 12px rgba(255, 255, 255, 0.4),
+    0 8px 18px rgba(0, 35, 60, 0.3);
+  text-shadow: 0 1px 3px rgba(0, 35, 60, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Knapfarver når musen er over */
+button:hover {
+  color: green;
+  background-color: gold;
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow:
+    inset -8px -10px 18px rgba(0, 77, 120, 0.25),
+    inset 5px 5px 12px rgba(255, 255, 255, 0.5),
+    0 10px 22px rgba(0, 35, 60, 0.4);
+}
+
+/* Baggrundsbilleder skal fylde pladsen */
+img[src="billeder /Akvarieside.png"],
+img[src*="/Fisk"][src$="side.svg"] {
+  width: 100%;
+  height: 100%;
+}
+
+/* Båden svæver øverst og sejler på tværs */
+.boat {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  z-index: 2;
+  width: min(40vw, 400px);
+  height: auto;
+  pointer-events: none;
+  animation: boat-sail 16s linear infinite alternate;
+}
+
+/* Flytter båden fra venstre mod højre */
+@keyframes boat-sail {
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
+}
+
+/* Fisk 1-siden: billedet fylder hele skærmen */
+body.fisk1-side img[src*="Fisk1side.svg"] {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+
+/* Ekstra fiskebilleder øverst til højre */
+.fisk1-corner,
+.fisk2-corner,
+.fisk3-corner,
+.fisk4-corner {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: min(22vw, 220px);
+  height: min(22vw, 220px);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Fisk 2-siden: billedet fylder hele skærmen */
+body.fisk2-side img[src*="Fisk2side.svg"] {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+
+/* Fisk 3-siden: billedet fylder hele skærmen */
+body.fisk3-side img[src*="Fisk3side.svg"] {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+
+/* Fisk 4-siden: billedet fylder hele skærmen */
+body.fisk4-side img[src*="Fisk4side.svg"] {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+
+/* Akvariebaggrund på personlige fiskesider */
+body.jonas-side,
+body.christian-side,
+body.sara-side,
+body.yasmin-side {
+  background-image: url("billeder /Akvarieside.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Yasmins fisk: placeret i midten og svømmer op */
+.fisk8 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: min(90vh, 693px);
+  width: auto;
+  transform: translate(-50%, -50%);
+  animation: yasmin-swim-up 10s linear forwards;
+}
+
+/* Yasmins fisk svømmer op over skærmen */
+@keyframes yasmin-swim-up {
+  to {
+    top: -100vh;
+  }
+}
+
+/* Saras fisk placeret i midten og svømmer op */
+.fisk7 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: min(90vh, 1007px);
+  width: auto;
+  transform: translate(-50%, -50%);
+  animation: sara-swim-up 10s linear forwards;
+}
+
+/* Saras fisk svømmer op over skærmen */
+@keyframes sara-swim-up {
+  to {
+    top: -100vh;
+  }
+}
+
+/* Christians fisk: placeret i midten og svømmer op */
+.fisk6 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: min(90vh, 1101px);
+  width: auto;
+  transform: translate(-50%, -50%);
+  animation: christian-swim-up 10s linear forwards;
+}
+
+/* Christians fisk svømmer op over skærmen */
+@keyframes christian-swim-up {
+  to {
+    top: -100vh;
+  }
+}
+
+/* Jonas' fisk: placeret i midten og svømmer op */
+.fisk5 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: min(90vh, 953px);
+  width: auto;
+  transform: translate(-50%, -50%);
+  animation: jonas-swim-up 10s linear forwards;
+}
+
+/* Jonas' fisk svømmer op over skærmen */
+@keyframes jonas-swim-up {
+  to {
+    top: -100vh;
+  }
+}
+
+.fisk1,
+.fisk2,
+.fisk3,
+.fisk4 {
+  position: absolute;
+  width: 150px;
+  z-index: 1;
+  animation: swoem 16s linear infinite;
+}
+
+/* Startplacering for fisk 1 */
+.fisk1 {
+  right: -10px;
+  top: 150px;
+}
+
+/* Startplacering for fisk 2 */
+.fisk2 {
+  right: -400px;
+  top: 300px;
+}
+
+/* Startplacering for fisk 3 */
+.fisk3 {
+  right: -100px;
+  top: 500px;
+}
+
+/* Startplacering for fisk 4 */
+.fisk4 {
+  right: -700px;
+  top: 550px;
+}
+
+/* Fiskene svømmer frem vender og svømmer tilbage */
+@keyframes swoem {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+
+  49.99% {
+    transform: translateX(calc(-100vw - 1000px)) scaleX(1);
+    animation-timing-function: steps(1, end);
+  }
+
+  50% {
+    transform: translateX(calc(-100vw - 1000px)) scaleX(-1);
+  }
+
+  99.99% {
+    transform: translateX(0) scaleX(-1);
+    animation-timing-function: steps(1, end);
+  }
+
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+/* Fælles størrelse og placering for lydknapper */
+button[class^="lydknap"] {
+  cursor: pointer;
+  color: white;
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110px;
+  height: 110px;
+  font-size: 20px;
+}
+
+/* Farver for lydknap 1 ved hover */
+button.lydknap1:hover {
+  color: #001457;
+  background-color: #06f0fd;
+}
+
+/* Farver for lydknap 2 ved hover */
+button.lydknap2:hover {
+  color: #fffb00;
+  background-color: #ff9d00;
+}
+
+/* Farver for lydknap 3 ved hover */
+button.lydknap3:hover {
+  color: #fecb6c;
+  background-color: #0700fd;
+}
+
+/* Farver for lydknap 4 ved hover */
+button.lydknap4:hover {
+  color: #0f3493;
+  background-color: #fffb20;
+}
